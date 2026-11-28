@@ -35,6 +35,8 @@ def sync_dirs(src, dst):
 
 def main():
     config = load_config("config.ini")
-    sync_dirs(config["first section"]["src"], config["first section"]["dst"])
+    for section in config.sections():
+        print(section)
+        sync_dirs(config[section]["src"], config[section]["dst"])
 
 main()
