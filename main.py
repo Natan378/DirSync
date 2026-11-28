@@ -21,11 +21,10 @@ def sync_dirs(src, dst):
 #TODO: validate input absolute path
     for root, dirs, files in os.walk(src):
         relpath = os.path.relpath(root, src)
-        #TODO: improve joins on first root with relpath
         for file in files:
-            srcpath = os.path.join(src, relpath, file)
+            srcpath = os.path.normpath(os.path.join(src, relpath, file))
             print("srcpath: " + srcpath)
-            dstpath = os.path.join(dst, relpath, file)
+            dstpath = os.path.normpath(os.path.join(dst, relpath, file))
             print("dstpath: " + dstpath)
             dstdir = os.path.dirname(dstpath)
             if not os.path.exists(dstdir):
