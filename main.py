@@ -17,6 +17,16 @@ def load_config(config_file):
     print(config.sections())
     return config
 
+def compare_files(src, dst):
+""" Compare last modified time and size of two files """
+    if os.path.exists(dst):
+        if os.path.getmtime(src) == os.path.getmtime(dst) and os.path.getsize(src) == os.path.getsize(dst):
+            return False
+        else:
+            return True
+    else:
+        return True
+ 
 def sync_dirs(src, dst):
 #TODO: validate input absolute path
     for root, dirs, files in os.walk(src):
@@ -29,7 +39,9 @@ def sync_dirs(src, dst):
             dstdir = os.path.dirname(dstpath)
             if not os.path.exists(dstdir):
                 os.makedirs(dstdir)
-            shutil.copy2(srcpath, dstpath)
+            if compare_files(srcpath, dstpath):
+                shutil.copy2(srcpath, dstpath)
+                print("File copied")
             print()
 
 def main():
